@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dr. S. Athithan</title>
+<meta name="description" content="Dr. S. Athithan, Associate Professor of Mathematics, SRMIST: mathematical modelling and optimal control.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* layout: sticky nav, two-column hero with a live SIR model, then single reading column */
+:root{--bg:#f3f6f7;--card:#fff;--fg:#14232b;--mute:#51666f;--line:#d5dfe2;--accent:#0b6e75;--s:#2f6db5;--i:#c2482b;--r:#3d8a5c}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e171b;--card:#152329;--fg:#e4eef0;--mute:#9cb2b9;--line:#27393f;--accent:#5cc4c8;--s:#79a9e8;--i:#f08a6e;--r:#73c495;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e171b;--card:#152329;--fg:#e4eef0;--mute:#9cb2b9;--line:#27393f;--accent:#5cc4c8;--s:#79a9e8;--i:#f08a6e;--r:#73c495;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:4rem}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 Inter,system-ui,sans-serif}
+.wrap{max-width:1000px;margin:auto;padding-inline:20px}
+h1,h2,h3{font-family:'Space Grotesk',system-ui,sans-serif;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(2.1rem,6vw,3.2rem);margin:.2em 0}
+h2{font-size:1.6rem;margin:0 0 1rem}
+a{color:var(--accent)}
+nav{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+nav .wrap{display:flex;gap:1.1rem;overflow-x:auto;padding-block:.7rem;white-space:nowrap}
+nav a{text-decoration:none;color:var(--mute);font-weight:500}
+.hero{display:grid;grid-template-columns:1.15fr 1fr;gap:2rem;align-items:center;padding-block:3rem}
+.hero>*{min-width:0}
+@media(max-width:760px){.hero{grid-template-columns:1fr}}
+.mute{color:var(--mute)}
+#photo{width:110px;height:110px;border-radius:50%;object-fit:cover}
+figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:1rem}
+svg{width:100%;height:auto;display:block}
+figcaption{font-size:.85rem;color:var(--mute)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+section{padding-block:2.2rem;border-top:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
+@media(max-width:640px){.grid{grid-template-columns:1fr}}
+.grid div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:1rem;min-width:0}
+.grid h3{margin:0 0 .3rem;font-size:1.1rem}
+.stats{display:flex;flex-wrap:wrap;gap:2.5rem;margin-top:1rem}
+.stats b{display:block;font:700 1.9rem 'Space Grotesk',sans-serif;color:var(--accent)}
+.row{display:grid;grid-template-columns:9.5rem 1fr;gap:1rem;padding-block:.6rem}
+.row[hidden]{display:none}.row>*{min-width:0;overflow-wrap:anywhere}
+.row span:first-child{color:var(--mute);font-variant-numeric:tabular-nums}
+@media(max-width:560px){.row{grid-template-columns:1fr;gap:0}}
+select,#q{font:inherit;padding:.4rem .6rem;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--fg);max-width:100%}
+footer{padding-block:2rem;color:var(--mute);border-top:1px solid var(--line)}
+details{margin-bottom:.6rem}summary{cursor:pointer;font-weight:600;padding:.3rem 0}
+h3{margin:1.4rem 0 .4rem}ul{padding-left:1.2rem}li{margin:.25rem 0;overflow-wrap:anywhere}.btn{display:inline-block;background:var(--accent);color:var(--bg);padding:.5rem 1rem;border-radius:6px;text-decoration:none;font-weight:600}
+</style>
+</head>
+<body>
+<nav><div class="wrap" id="nav"></div></nav>
+<main class="wrap">
+  <header class="hero">
+    <div>
+      <img id="photo" alt="" hidden>
+      <h1 id="name">Dr. S. Athithan</h1>
+      <div id="role"></div>
+      <p id="tagline" class="mute"></p>
+      <p><a class="btn" id="cv" href="CV.pdf" download="Athithan-CV.pdf">Download CV (PDF)</a></p>
+    </div>
+    <figure>
+      <svg viewBox="0 0 400 220" role="img" aria-label="SIR epidemic model curves">
+        <path d="M10 200H390M10 200V10" stroke="var(--line)" fill="none"/>
+        <path id="S" fill="none" stroke="var(--s)" stroke-width="2.5"/>
+        <path id="I" fill="none" stroke="var(--i)" stroke-width="2.5"/>
+        <path id="R" fill="none" stroke="var(--r)" stroke-width="2.5"/>
+      </svg>
+      <label for="r0">Basic reproduction number R₀ = <b id="r0v"></b></label>
+      <input type="range" id="r0" min="0.5" max="5" step="0.1" value="2.5">
+      <figcaption>A classic SIR epidemic: <span style="color:var(--s)">susceptible</span>, <span style="color:var(--i)">infected</span>, <span style="color:var(--r)">recovered</span>. Move the slider.</figcaption>
+    </figure>
+  </header>
+  <div id="content"></div>
+</main>
+<footer><div class="wrap" id="foot"></div></footer>
+<script src="data.js"></script>
+<script src="auto.js"></script>
+<script>
+(function(){
+var d=window.SITE,$=function(i){return document.getElementById(i)};
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+var link=function(t,u){return /^https?:\/\//.test(u||'')?'<a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(t)+'</a>':esc(t)};
+var norm=function(s){return String(s||'').toLowerCase().replace(/[^a-z0-9]/g,'')};
+$('name').textContent=d.name;$('role').textContent=d.role+', '+d.affiliation;$('tagline').textContent=d.tagline;
+if(d.photo){$('photo').src=d.photo;$('photo').alt=d.name;$('photo').hidden=false}
+var secs=d.sections.slice(),all=norm(JSON.stringify(secs));
+var extra=(window.AUTO||[]).filter(function(a){return !(a.doi&&all.indexOf(norm(a.doi))>-1)&&all.indexOf(norm(a.title))<0})
+ .map(function(a){return [String(a.year),a.title+(a.venue?', '+a.venue:''),a.doi?'https://doi.org/'+a.doi:'']});
+if(extra.length)secs=secs.map(function(s){return s.id==='publications'?{id:s.id,title:s.title,groups:[{heading:'Recently added from ORCID',rows:extra}].concat(s.groups)}:s});
+function group(g){
+  var b=g.rows?g.rows.map(function(r){var t=!r[2]?esc(r[1]):r[1].length<90?link(r[1],r[2]):esc(r[1])+' '+link('[link]',r[2]);return '<div class="row item"><span>'+esc(r[0])+'</span><span>'+t+'</span></div>'}).join(''):'<ul>'+g.items.map(function(i){return '<li class="item">'+esc(i)+'</li>'}).join('')+'</ul>';
+  return '<div class="group">'+(g.heading?'<h3>'+esc(g.heading)+'</h3>':'')+b+'</div>';
+}
+var html=secs.map(function(s){
+  var body=s.groups.map(group).join('');
+  if(s.id==='about')body='<div class="stats">'+d.stats.map(function(x){return '<div><b>'+esc(x[0])+'</b>'+esc(x[1])+'</div>'}).join('')+'</div>'+body;
+  if(s.id==='publications')body='<input id="q" type="search" placeholder="Search publications" aria-label="Search publications">'+body;
+  if(s.fold)body='<details><summary>Show all</summary>'+body+'</details>';
+  return '<section id="'+esc(s.id)+'"><h2>'+esc(s.title)+'</h2>'+body+'</section>';
+}).join('');
+html+='<section id="contact"><h2>Contact</h2><p>'+d.emails.map(function(e){return '<a href="mailto:'+esc(e)+'">'+esc(e)+'</a>'}).join('<br>')+'</p><p>'+d.affiliation+'</p><p>'+d.links.map(function(l){return link(l[0],l[1])}).join(' · ')+'</p></section>';
+$('content').innerHTML=html;
+$('nav').innerHTML=secs.concat([{id:'contact',title:'Contact'}]).map(function(s){return '<a href="#'+esc(s.id)+'">'+esc(s.title)+'</a>'}).join('');
+document.querySelectorAll('nav a').forEach(function(a){a.addEventListener('click',function(){var x=document.querySelector(a.getAttribute('href')+' details');if(x)x.open=true})});
+$('foot').textContent='© '+new Date().getFullYear()+' '+d.name;
+if($('q'))$('q').oninput=function(){var q=this.value.toLowerCase();
+  document.querySelectorAll('#publications .item').forEach(function(e){e.hidden=e.textContent.toLowerCase().indexOf(q)<0});
+  document.querySelectorAll('#publications .group').forEach(function(g){g.hidden=!g.querySelector('.item:not([hidden])')})};
+function sim(){
+  var r0=+$('r0').value,g=0.1,b=r0*g,S=0.99,I=0.01,R=0,h=0.5,T=160,out={S:'',I:'',R:''};
+  $('r0v').textContent=r0.toFixed(1);
+  for(var n=0;n<=T/h;n++){
+    var x=10+380*n*h/T,v={S:S,I:I,R:R};
+    for(var k in v)out[k]+=(n?'L':'M')+x.toFixed(1)+' '+(200-188*v[k]).toFixed(1);
+    var inf=b*S*I*h,rec=g*I*h;S-=inf;I+=inf-rec;R+=rec;
+  }
+  for(var k2 in out)$(k2).setAttribute('d',out[k2]);
+}
+$('r0').oninput=sim;sim();
+})();
+</script>
+</body>
+</html>
