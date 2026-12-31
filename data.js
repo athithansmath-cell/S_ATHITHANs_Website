@@ -569,7 +569,7 @@ window.SITE = {
       ],
       [
        "2024–25",
-       "Ph.D. · Dr. S. Logeswari · Stability Analysis of Gene Regulatory Networks under Various Conditions · Viva voce 07 Dec 2026 "
+       "Ph.D. · Dr. S. Logeswari · Stability Analysis of Gene Regulatory Networks under Various Conditions · Viva Voce 07 Dec 2026 "
       ],
       [
        "2023–24",
@@ -577,19 +577,19 @@ window.SITE = {
       ],
       [
        "2019–20",
-       "Ph.D. · Dr. K. Chinnadurai · Mathematical Modelling of Poverty and Surrounding Dynamics · Viva voce 27 Sep 2024"
+       "Ph.D. · Dr. K. Chinnadurai · Mathematical Modelling of Poverty and Surrounding Dynamics · Viva Voce 27 Sep 2024"
       ],
       [
        "2019–20",
-       "Ph.D. · Dr. K. Shiva · Mathematical Modelling and Analysis of Water Scarcity, Resources Related Dynamics · Viva voce 14 Nov 2024"
+       "Ph.D. · Dr. K. Shiva · Mathematical Modelling and Analysis of Water Scarcity, Resources Related Dynamics · Viva Voce 14 Nov 2024"
       ],
       [
        "2018–19",
-       "Ph.D. · Ms. S. Anusha · Mathematical Modeling of Diabetes and its Role as Comorbidity for COVID-19 · Viva voce 28 Mar 2025"
+       "Ph.D. · Dr. S. Anusha · Mathematical Modeling of Diabetes and its Role as Comorbidity for COVID-19 · Viva Voce 28 Mar 2025"
       ],
       [
        "2018–19",
-       "Ph.D. · Ms. G. Divya · Mathematical Modelling of Societal Challenges Faced by Women · Viva voce 16 June 2025"
+       "Ph.D. · Dr. G. Divya · Mathematical Modelling of Societal Challenges Faced by Women · Viva Voce 16 June 2025"
       ]
      ]
     },
