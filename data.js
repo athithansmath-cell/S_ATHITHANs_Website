@@ -552,6 +552,14 @@ window.SITE = {
      "heading": "Ph.D. scholars",
      "rows": [
       [
+       "2026",
+       "Ph.D. · Mr. M. Gopi · Ongoing"
+      ],
+      [
+       "2026",
+       "Ph.D. · Mr. V. Seenu · Ongoing"
+      ],
+      [
        "2025",
        "Ph.D. · Ms. K. Jothilakshmi · Ongoing"
       ],
@@ -561,7 +569,7 @@ window.SITE = {
       ],
       [
        "2024–25",
-       "Ph.D. · Ms. S. Logeswari · Ongoing"
+       "Ph.D. · Dr. S. Logeswari · Stability Analysis of Gene Regulatory Networks under Various Conditions · Viva voce 07 Dec 2026 "
       ],
       [
        "2023–24",
